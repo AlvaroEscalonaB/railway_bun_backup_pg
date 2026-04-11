@@ -18,7 +18,7 @@ function buildS3Client(): S3Client {
 
 function buildBackupFileName(): string {
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-')
-  return `backup-${timestamp}.tar.gz`
+  return `${env.S3_BUCKET_FOLDER}/backup-${timestamp}.tar.gz`
 }
 
 async function dumpDatabase(filePath: string): Promise<void> {
