@@ -5,4 +5,4 @@ COPY . .
 
 RUN bun install
 
-CMD ["bun", "run", "backup"]
+CMD ["bun", "run", "index.ts"]
