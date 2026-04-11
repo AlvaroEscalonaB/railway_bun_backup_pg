@@ -62,6 +62,7 @@ export async function runBackup(): Promise<void> {
   try {
     await dumpDatabase(filePath)
     await uploadToS3(filePath, fileName)
+    console.log('Backup process completed successfully.')
   } catch (error) {
     console.error('An error occurred during the backup process:', error)
   } finally {
