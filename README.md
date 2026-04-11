@@ -58,7 +58,7 @@ bun install
 Run backup:
 
 ```bash
-bun run index.ts
+bun run backup
 ```
 
 ## Deploy on Railway
@@ -69,7 +69,7 @@ bun run index.ts
 4. Set the start command to:
 
 ```bash
-bun run index.ts
+bun run backup
 ```
 
 5. Run it manually from the Railway service, or configure a Scheduled Job/Cron in Railway to execute this command periodically.
