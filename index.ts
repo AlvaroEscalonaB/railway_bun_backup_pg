@@ -1,1 +1,3 @@
-console.log('Hello from index.ts')
+import { runBackup } from './src/main'
+
+await runBackup()
