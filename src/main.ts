@@ -1,6 +1,6 @@
 import { createReadStream } from 'node:fs'
-import { unlink } from 'node:fs/promises'
-import { join } from 'node:path'
+import { mkdir, unlink } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
 import { $ } from 'bun'
 
@@ -60,6 +60,7 @@ export async function runBackup(): Promise<void> {
   const filePath = join(tmpDir, fileName)
 
   try {
+    await mkdir(dirname(filePath), { recursive: true })
     await dumpDatabase(filePath)
     await uploadToS3(filePath, fileName)
     console.log('Backup process completed successfully.')
