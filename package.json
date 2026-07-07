@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "backup": "bun run index.ts",
+    "restore": "bun run restore.ts",
     "start": "bun run index.ts"
   },
   "devDependencies": {
